@@ -1,0 +1,15 @@
+p2p-database:
+  host: "localhost"
+  port: 5432
+  username: admin
+  password: admin
+  name: "p2ps"
+  ssl_mode: "disable"
+
+wallet-database:
+  host: "localhost"
+  port: 5433
+  username: admin
+  password: admin
+  name: "wallets"
+  ssl_mode: "disable"
