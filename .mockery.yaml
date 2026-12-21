@@ -1,0 +1,13 @@
+template: testify
+
+packages:
+  github.com/KonstantinGorokhov/peer-to-peer/internal/services/p2pService:
+    config:
+      dir: internal/services/p2pService/mocks
+      pkgname: mocks
+      filename: mock_p2p_storage.go
+
+    interfaces:
+      P2PStorage:
+        config:
+          structname: MockP2PStorage
