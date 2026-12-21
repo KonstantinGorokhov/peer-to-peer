@@ -34,7 +34,7 @@ func NewPGStorage(connString string) (*PGStorage, error) {
 	return storage, nil
 }
 
-func (s *PGStorage) initTables() error {
+func (storage *PGStorage) initTables() error {
 	offersSQL := fmt.Sprintf(`
         CREATE SCHEMA IF NOT EXISTS p2p;
 
@@ -96,7 +96,7 @@ func (s *PGStorage) initTables() error {
 		PublishedAtColumnName,
 	)
 
-	_, err := s.db.Exec(
+	_, err := storage.db.Exec(
 		context.Background(),
 		offersSQL+ordersSQL+outboxSQL,
 	)

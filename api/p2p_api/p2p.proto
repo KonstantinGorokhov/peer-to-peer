@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package p2p_api;
+
+option go_package = "github.com/KonstantinGorokhov/peer-to-peer/internal/pb/p2p_api";
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "models/offer_model.proto";
+
+service P2PService {
+  rpc UpsertOffer(UpsertOfferRequest) returns (UpsertOfferResponse) {
+    option (google.api.http) = {
+      post: "/offers"
+      body: "*"
+    };
+  }
+
+  rpc GetOffersByIDs(GetOffersByIDsRequest) returns (GetOffersByIDsResponse) {
+    option (google.api.http) = {
+      get: "/offers"
+    };
+  }
+}
+
+
+message UpsertOfferRequest {
+  repeated models.CreateOffer offers = 1;
+}
+
+message UpsertOfferResponse {
+  repeated models.Offer offers = 1;
+}
+
+message GetOffersByIDsRequest {
+  repeated string ids = 1;
+}
+
+message GetOffersByIDsResponse {
+  repeated models.Offer offers = 1;
+}
